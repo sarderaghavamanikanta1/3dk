@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.DS_Store
+temp_skills/
+.agents/
+client/node_modules/
+client/dist/
+server/node_modules/
+server/dist/
+*.log

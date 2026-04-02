@@ -1,0 +1,202 @@
+.team {
+  padding: 7rem 1.5rem;
+  background-color: #0d0f1a;
+  color: #fff;
+  position: relative;
+  /* Release from pinned stack */
+  z-index: 10;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6rem;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* ── Sticky Left Header ────────────────────────────────────── */
+.stickyHeader {
+  flex: 0 0 400px;
+  position: sticky;
+  top: 140px;
+  /* Offset for navbar if needed */
+  z-index: 10;
+}
+
+.headerContent {
+  max-width: 400px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #6c63ff;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(220, 220, 255, 0.55);
+  /* Semi-transparent base style */
+}
+
+.accent {
+  display: block;
+  font-weight: 900;
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 1 !important;
+  /* Keep the accent vibrant */
+  letter-spacing: -0.02em;
+}
+
+
+.subtitle {
+  font-size: 1.1rem;
+  color: rgba(220, 220, 255, 0.45);
+  line-height: 1.7;
+}
+
+/* ── Scrolling Grid Column ─────────────────────────────────── */
+.gridColumn {
+  flex: 1;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12rem; /* Give cards space to emerge and recede */
+  padding-bottom: 20rem;
+}
+
+.member {
+  position: relative; /* Release from sticky stack */
+  display: block;
+  width: 90%;
+  margin: 0 auto;
+  min-height: 550px;
+  background: #0d0f1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+
+.member:hover {
+  transform: translateX(10px);
+  border-color: rgba(108, 99, 255, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.imageContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.member:hover .image {
+  transform: scale(1.05);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, rgba(7, 8, 13, 1) 0%, rgba(7, 8, 13, 0.4) 40%, transparent 100%);
+  z-index: 2;
+}
+
+.info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4rem;
+  z-index: 3;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.2);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.role {
+  display: none;
+}
+
+/* ── Mobile Layout ───────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .stickyHeader {
+    position: relative;
+    top: 0;
+    flex: 0 0 auto;
+    text-align: center;
+    max-width: none;
+    margin-bottom: 3rem;
+  }
+
+  .headerContent {
+    max-width: 100%;
+  }
+
+  .member {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .imageContainer {
+    height: 400px;
+  }
+}

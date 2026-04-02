@@ -1,0 +1,13 @@
+{
+  "name": "crystal-paradigm-unified",
+  "version": "1.0.0",
+  "description": "Unified entry point for Crystal Paradigm (Frontend + Backend + MongoDB Atlas)",
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm start",
+    "dev": "concurrently \"npm run client\" \"npm run server\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
